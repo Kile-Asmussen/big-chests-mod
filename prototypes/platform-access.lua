@@ -170,7 +170,7 @@ lib.insert(data.raw.technology['landing-pad-unloading-bay'].effects,
     {
         type='nothing', 
         effect_description = { 'modifier-description.max-platform-access-distance', tostring(
-            data.raw.technology['landing-pad-unloading-bay'].effects[3].modifier
+            data.raw.technology['landing-pad-unloading-bay'].effects[2].modifier
         ) },
         icons = {
             { icon = '__core__/graphics/bonus-icon.png', icon_size = 32, scale = 1.0 },
