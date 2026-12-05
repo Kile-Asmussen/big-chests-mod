@@ -47,10 +47,10 @@ base_recipe.ingredients = {
 }
 
 for i, settings in pairs{
-    { 'storage', nil, 1, { 0.9, 0.9, 0.5 }, 'c', { 'construction-robotics', 'logistic-robotics' } },
+    { 'active-provider', nil, nil, { 0.9, 0.6, 0.9 }, 'a', { 'logistic-system' } },
     { 'passive-provider', nil, nil, { 1, 0.6, 0.6 }, 'b', { 'construction-robotics', 'logistic-robotics' } },
-    { 'active-provider', nil, nil, { 0.9, 0.5, 0.9 }, 'a', { 'logistic-system' } },
-    { 'requester', 30, nil, { 0.6, 0.6, 1 }, 'e', { 'logistic-system' } },
+    { 'storage', nil, 1, { 0.9, 0.9, 0.5 }, 'c', { 'construction-robotics', 'logistic-robotics' } },
+    { 'requester', 30, nil, { 0.7, 0.7, 1 }, 'e', { 'logistic-system' } },
     { 'buffer', 30, nil, { 0.6, 1, 0.6 }, 'd', { 'logistic-system' } },
 } do
     local mode, trash, max_slots, tint, order, techs = table.unpack(settings)
