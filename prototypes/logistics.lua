@@ -27,11 +27,6 @@ base_chest.robot_door.animation.layers[1].animation_speed = 0.5
 
 base_chest.robot_door.animation.layers[2].repeat_count = 5
 
-base_chest.icon = nil
-base_chest.icons = {
-    { icon = '__kashmiras-big-beautiful-chests__/graphics/icons/big-chest.png', icon_size = 64, scale = 0.5 },
-}
-
 local base_item = table.deepcopy(data.raw.item['kashmiras-big-chest'])
 
 base_item.icon = nil
@@ -47,13 +42,13 @@ base_recipe.ingredients = {
 }
 
 for i, settings in pairs{
-    { 'active-provider', nil, nil, { 0.9, 0.6, 0.9 }, 'a', { 'logistic-system' } },
-    { 'passive-provider', nil, nil, { 1, 0.6, 0.6 }, 'b', { 'construction-robotics', 'logistic-robotics' } },
-    { 'storage', nil, 1, { 0.9, 0.9, 0.5 }, 'c', { 'construction-robotics', 'logistic-robotics' } },
-    { 'requester', 30, nil, { 0.7, 0.7, 1 }, 'e', { 'logistic-system' } },
-    { 'buffer', 30, nil, { 0.6, 1, 0.6 }, 'd', { 'logistic-system' } },
+    { 'active-provider', nil, nil, 'a', { 'logistic-system' } },
+    { 'passive-provider', nil, nil, 'b', { 'construction-robotics', 'logistic-robotics' } },
+    { 'storage', nil, 1, 'c', { 'construction-robotics', 'logistic-robotics' } },
+    { 'requester', 30, nil, 'e', { 'logistic-system' } },
+    { 'buffer', 30, nil, 'd', { 'logistic-system' } },
 } do
-    local mode, trash, max_slots, tint, order, techs = table.unpack(settings)
+    local mode, trash, max_slots, order, techs = table.unpack(settings)
 
     local instance_chest = table.deepcopy(base_chest)
     
@@ -67,7 +62,7 @@ for i, settings in pairs{
     instance_chest.robot_door.animation.layers[1].filename =
         '__kashmiras-big-beautiful-chests__/graphics/logistics/' .. mode .. '.png'
 
-    instance_chest.icons[1].tint = tint
+    instance_chest.icon = '__kashmiras-big-beautiful-chests__/graphics/icons/big-' .. mode .. '-chest.png'
 
     instance_chest.order = 'b[storage]-z[kash-bbc]-' .. order
 
@@ -76,12 +71,13 @@ for i, settings in pairs{
     instance_item.name = instance_chest.name
     instance_item.order = instance_chest.order
     instance_item.place_result = instance_chest.name
-    instance_item.icons = instance_chest.icons
+    instance_item.icon = instance_chest.icon
 
     local instance_recipe = table.deepcopy(base_recipe)
 
     instance_recipe.name = instance_chest.name
     instance_recipe.order = instance_chest.order
+    instance_recipe.icon = instance_chest.icon
     instance_recipe.results[1].name = instance_chest.name
 
     for _, tech in pairs(techs) do
