@@ -18,7 +18,7 @@ big_chest.icon = '__kashmiras-big-beautiful-chests__/graphics/icons/big-chest.pn
 big_chest.icon_size = 64
 
 big_chest.subgroup = 'storage'
-big_chest.order = 'z[kash-big]-a'
+big_chest.order = 'z[kash-bbc]-a[big-chest]'
 
 big_chest.inventory_size = 96
 big_chest.inventory_type = 'with_filters_and_bar'

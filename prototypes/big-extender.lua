@@ -8,7 +8,7 @@ local big_extender = table.deepcopy(data.raw.container['kashmiras-big-chest']) -
 big_extender.type = 'proxy-container'
 big_extender.name = 'kashmiras-big-extender'
 big_extender.minable.results = {{type='item', name='kashmiras-big-extender', amount=1}}
-big_extender.order = 'z[kash-big]-b'
+big_extender.order = 'z[kash-bbc]-b[big-extender]'
 big_extender.picture.layers[1].filename = '__kashmiras-big-beautiful-chests__/graphics/big-extender-2.png'
 big_extender.icons = {
     { icon = '__kashmiras-big-beautiful-chests__/graphics/icons/big-chest.png', icon_size = 64, scale = 0.5 },
