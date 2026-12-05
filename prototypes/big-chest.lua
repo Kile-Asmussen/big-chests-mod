@@ -17,7 +17,8 @@ big_chest.localised_name = nil
 big_chest.icon = '__kashmiras-big-beautiful-chests__/graphics/icons/big-chest.png'
 big_chest.icon_size = 64
 
-big_chest.subgroup = 'kashmiras-big-beautiful-chests'
+big_chest.subgroup = 'storage'
+big_chest.order = 'z[kash-big]-a'
 
 big_chest.inventory_size = 96
 big_chest.inventory_type = 'with_filters_and_bar'
@@ -62,7 +63,7 @@ lib.set_scale(big_chest.water_reflection, 2)
 big_chest.picture.layers[1].scale = 0.5
 big_chest.picture.layers[1].width = 136
 big_chest.picture.layers[1].height = 168
-big_chest.picture.layers[1].filename = '__kashmiras-big-beautiful-chests__/graphics/big-chest-2.png'
+big_chest.picture.layers[1].filename = '__kashmiras-big-beautiful-chests__/graphics/big-chest-3.png'
 
 local big_chest_item = table.deepcopy(data.raw.item['steel-chest'])
 big_chest_item.name='kashmiras-big-chest'
@@ -70,8 +71,8 @@ big_chest_item.localised_name = nil
 big_chest_item.stack_size = 20
 big_chest_item.place_result = 'kashmiras-big-chest'
 big_chest_item.weight = 1000000 / 10
-big_chest_item.order = 'a'
-big_chest_item.subgroup = 'kashmiras-big-beautiful-chests'
+big_chest_item.order = big_chest.order
+big_chest_item.subgroup = big_chest.subgroup
 big_chest_item.icon = '__kashmiras-big-beautiful-chests__/graphics/icons/big-chest.png'
 
 ---@type data.RecipePrototype
@@ -79,9 +80,9 @@ local big_chest_recipe = {
     type = 'recipe',
     name = 'kashmiras-big-chest',
     energy_required = 1,
-    order = 'a',
+    order = big_chest.order,
     enabled = false,
-    subgroup = 'kashmiras-big-beautiful-chests',
+    subgroup = big_chest.subgroup,
     ingredients = {
         { type='item', name='steel-plate', amount=16 },
         { type='item', name='iron-gear-wheel', amount=4 },
