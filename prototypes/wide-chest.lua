@@ -70,8 +70,8 @@ wide_chest.minable.result = nil
 wide_chest.minable.results = {{ type='item', name=wide_chest.name, amount=1 }}
 wide_chest.minable.mining_time = 2
 
-wide_chest.subgroup = 'kashmiras-big-beautiful-chests'
-wide_chest.order = 'c-a'
+wide_chest.order = 'z[kash-bbc]-w[wide-chest]'
+wide_chest.subgroup = 'storage'
 
 wide_chest.icons = {
     { icon = '__base__/graphics/icons/steel-chest.png', icon_size = 64, scale = 0.5 },
@@ -99,7 +99,7 @@ local wide_recipe = {
     ingredients = {{ type="item", name="steel-chest", amount = 6 }},
     results = {{ type='item', name=wide_item.name, amount = 1}}
 }
-lib.insert(data.raw.technology.railway.effects, { type='unlock-recipe', recipe=wide_recipe.name })
+lib.insert(data.raw.technology['automated-rail-transportation'].effects, { type='unlock-recipe', recipe=wide_recipe.name })
 
 local wide_chest_remnants = table.deepcopy(data.raw.corpse['steel-chest-remnants'])
 wide_chest_remnants.name = 'kashmiras-wide-chest-remnants'

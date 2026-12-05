@@ -12,7 +12,7 @@ big_extender.order = 'z[kash-bbc]-b[big-extender]'
 big_extender.picture.layers[1].filename = '__kashmiras-big-beautiful-chests__/graphics/big-extender-2.png'
 big_extender.icons = {
     { icon = '__kashmiras-big-beautiful-chests__/graphics/icons/big-chest.png', icon_size = 64, scale = 0.5 },
-    { icon = '__base__/graphics/icons/arrows/signal-rightwards-leftwards-arrow.png', icon_size = 64, scale = 0.25, shift = { 0, 8 } },
+    { icon = '__base__/graphics/icons/arrows/signal-rightwards-leftwards-arrow.png', icon_size = 64, scale = 0.25, shift = { 0, -6 } },
 }
 
 if mods['base'] < '2.1.21' then

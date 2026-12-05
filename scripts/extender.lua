@@ -23,7 +23,9 @@ local function neighbors_of(entity, exclude_ids)
     local result = entity.surface.find_entities_filtered{
         position = entity.position,
         radius = 2.245,
-        name = { "kashmiras-big-chest", "kashmiras-big-extender" },
+        name = { "kashmiras-big-chest", "kashmiras-big-extender",
+        "kashmiras-big-storage-chest", "kashmiras-big-active-provider-chest", "kashmiras-big-passive-provider-chest",
+        "kashmiras-big-requester-chest", "kashmiras-big-buffer-chest" },
     }
 
     for i=#result,1,-1 do
@@ -85,7 +87,7 @@ local function map_out_chest_cluster(start_entity, destroyed_id, visited)
 
         if current.name == "kashmiras-big-extender" then
             table.insert(extenders, current)
-        elseif current.name == "kashmiras-big-chest" then
+        else
             table.insert(chests, current)
         end
 
@@ -163,7 +165,12 @@ end
 
 extender.entity_filter = {
     { filter = "name", name = "kashmiras-big-chest" },
-    { filter = "name", name = "kashmiras-big-extender" }
+    { filter = "name", name = "kashmiras-big-extender" },
+    { filter = "name", name = "kashmiras-big-storage-chest" },
+    { filter = "name", name = "kashmiras-big-active-provider-chest" },
+    { filter = "name", name = "kashmiras-big-passive-provider-chest" },
+    { filter = "name", name = "kashmiras-big-requester-chest" },
+    { filter = "name", name = "kashmiras-big-buffer-chest" },
 }
 
 return extender
