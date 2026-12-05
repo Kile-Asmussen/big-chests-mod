@@ -27,7 +27,10 @@ base_chest.robot_door.animation.layers[1].animation_speed = 0.5
 
 base_chest.robot_door.animation.layers[2].repeat_count = 5
 
-base_chest.icons = table.deepcopy(data.raw['proxy-container']['kashmiras-big-extender'].icons)
+base_chest.icon = nil
+base_chest.icons = {
+    { icon = '__kashmiras-big-beautiful-chests__/graphics/icons/big-chest.png', icon_size = 64, scale = 0.5 },
+}
 
 local base_item = table.deepcopy(data.raw.item['kashmiras-big-chest'])
 
@@ -38,18 +41,19 @@ local base_recipe = table.deepcopy(data.raw.recipe['kashmiras-big-chest'])
 
 base_recipe.subgroup = 'logistic-network'
 base_recipe.ingredients = {
-    { type='item', name='kashmiras-big-extender', amount=1 },
-    { type='item', name='advanced-circuit', amount=5 }
+    { type='item', name='kashmiras-big-chest', amount=1 },
+    { type='item', name='advanced-circuit', amount=5 },
+    { type='item', name='electronic-circuit', amount=10 }
 }
 
 for i, settings in pairs{
-    { 'storage', nil, 1, 'signal/signal_yellow.png', 'c', { 'construction-robotics', 'logistic-robotics' } },
-    { 'passive-provider', nil, nil, 'signal/signal_red.png', 'c', { 'construction-robotics', 'logistic-robotics' } },
-    { 'active-provider', nil, nil, 'signal/signal_pink.png', 'c', { 'logistic-system' } },
-    { 'requester', 30, nil, 'signal/signal_blue.png', 'e', { 'logistic-system' } },
-    { 'buffer', 30, nil, 'signal/signal_green.png', 'd', { 'logistic-system' } },
+    { 'storage', nil, 1, { 0.9, 0.9, 0.5 }, 'c', { 'construction-robotics', 'logistic-robotics' } },
+    { 'passive-provider', nil, nil, { 1, 0.6, 0.6 }, 'b', { 'construction-robotics', 'logistic-robotics' } },
+    { 'active-provider', nil, nil, { 0.9, 0.5, 0.9 }, 'a', { 'logistic-system' } },
+    { 'requester', 30, nil, { 0.6, 0.6, 1 }, 'e', { 'logistic-system' } },
+    { 'buffer', 30, nil, { 0.6, 1, 0.6 }, 'd', { 'logistic-system' } },
 } do
-    local mode, trash, max_slots, icon, order, techs = table.unpack(settings)
+    local mode, trash, max_slots, tint, order, techs = table.unpack(settings)
 
     local instance_chest = table.deepcopy(base_chest)
     
@@ -63,9 +67,9 @@ for i, settings in pairs{
     instance_chest.robot_door.animation.layers[1].filename =
         '__kashmiras-big-beautiful-chests__/graphics/logistics/' .. mode .. '.png'
 
-    instance_chest.icons[2].icon = '__base__/graphics/icons/' .. icon
+    instance_chest.icons[1].tint = tint
 
-    instance_chest.order = 'b[storage]-z[kash-bbc]-' .. order .. '[big-' .. mode .. '-chest]'
+    instance_chest.order = 'b[storage]-z[kash-bbc]-' .. order
 
     local instance_item = table.deepcopy(base_item)
 
@@ -77,6 +81,7 @@ for i, settings in pairs{
     local instance_recipe = table.deepcopy(base_recipe)
 
     instance_recipe.name = instance_chest.name
+    instance_recipe.order = instance_chest.order
     instance_recipe.results[1].name = instance_chest.name
 
     for _, tech in pairs(techs) do

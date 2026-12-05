@@ -145,6 +145,11 @@ end
 local names = {
     ["kashmiras-big-chest"] = true,
     ["kashmiras-big-extender"] = true,
+    ["kashmiras-big-storage-chest"] = true,
+    ["kashmiras-big-requester-chest"] = true,
+    ["kashmiras-big-buffer-chest"] = true,
+    ["kashmiras-big-active-provider-chest"] = true,
+    ["kashmiras-big-passive-provider-chest"] = true,
 }
 
 ---@param event EventData.on_built_entity|EventData.on_robot_built_entity|EventData.script_raised_built|EventData.script_raised_revive|EventData.on_space_platform_mined_entity
