@@ -1,4 +1,8 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.12.0
+  Features:
+    - Added logistic variants of the big chest.
+---------------------------------------------------------------------------------------------------
 Version: 0.11.1
   Graphics:
     - Fixed up remnants of the various entities, so it looks slightly less silly.
