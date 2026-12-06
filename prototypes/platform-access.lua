@@ -92,6 +92,9 @@ local spap = {
       { property = 'gravity', max = 0 }
     },
 
+    subgroup = "space-rocket",
+    order = 'q[kash-bbc]-a[spap]',
+
     custom_tooltip_fields = {max_ports_tooltip},
 
     minable = {
@@ -137,7 +140,7 @@ local spap_item = table.deepcopy(data.raw.item['landing-pad-unloading-bay'])
 
 spap_item.name = 'kashmiras-platform-access'
 spap_item.icon = '__kashmiras-big-beautiful-chests__/graphics/icons/platform-access.png'
-spap_item.subgroup = 'space-related'
+spap_item.subgroup = "space-rocket"
 spap_item.order = 'k[kashmira]-a'
 
 spap_item.place_result = 'kashmiras-platform-access'
