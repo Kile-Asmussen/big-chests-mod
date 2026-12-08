@@ -9,7 +9,7 @@ big_chest.corpse = 'medium-small-remnants'
 big_chest.dying_explosion = data.raw["storage-tank"]["storage-tank"].dying_explosion
 big_chest.minable.results = {{type='item', name='kashmiras-big-chest', amount=1}}
 
-big_chest.collision_box = {{-0.7,-0.7}, {0.7,0.7}}
+big_chest.collision_box = {{-1,-1}, {1,1}}
 big_chest.selection_box = {{-1,-1}, {1,1}}
 
 big_chest.localised_name = nil
